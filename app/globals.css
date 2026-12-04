@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Design tokens: see docs/IMPLEMENTATION_PLAN.md §3 (contrast ratios checked there). */
+@theme {
+  --color-ink: #1b2a3a;
+  --color-muted: #4a5a66;
+  --color-paper: #f5f7f6;
+  --color-white: #ffffff;
+  --color-ledger: #1e5b4f;
+  --color-ledger-dark: #174a40;
+  --color-ledger-tint: #e3efea;
+  --color-turmeric: #f2b632;
+  --color-rule: #6b7a80;
+  --color-amber: #7a4f00;
+  --color-amber-tint: #fbefd3;
+  --color-indigo: #34488a;
+  --color-indigo-tint: #e6eaf6;
+  --color-danger: #a8261d;
+  --color-danger-tint: #fbe9e7;
+
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.25rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.75rem;
+  --text-3xl--line-height: 1.1;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+/* One focus style everywhere; never removed. */
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--color-ledger);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
