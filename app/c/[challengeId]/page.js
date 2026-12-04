@@ -1,11 +1,29 @@
-export const metadata = { title: "Challenge" };
+import CandidateFlow from "@/components/CandidateFlow";
+import { BadLink } from "@/components/ui";
+import { getChallengeForCandidate } from "@/lib/access";
+
+export const metadata = { title: "Work sample" };
 
 export default async function CandidatePage({ params }) {
-  await params;
+  const { challengeId } = await params;
+  const c = await getChallengeForCandidate(challengeId);
+  if (!c) {
+    return (
+      <BadLink title="This challenge link doesn't work">
+        Check that you copied the whole link, or ask the employer for a new one.
+      </BadLink>
+    );
+  }
   return (
-    <div className="max-w-[44rem]">
-      <h1 className="text-2xl font-bold">This challenge link doesn&apos;t work</h1>
-      <p className="mt-4">Check that you copied the whole link, or ask the employer for a new one.</p>
-    </div>
+    <CandidateFlow
+      challenge={{
+        id: c.id,
+        title: c.title,
+        industry: c.industry,
+        instructions: c.instructions,
+        expected_output: c.expected_output,
+        criteria: c.rubric_criteria.map((r) => r.label),
+      }}
+    />
   );
 }

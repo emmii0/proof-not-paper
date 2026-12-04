@@ -34,27 +34,30 @@
   --text-3xl--line-height: 1.1;
 }
 
-html {
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
+/* Base styles live in the base layer so Tailwind utilities can override them. */
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
 
-body {
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: 1.6;
-}
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
 
-/* One focus style everywhere; never removed. */
-:focus-visible {
-  outline: 3px solid var(--color-ink);
-  outline-offset: 2px;
-}
+  /* One focus style everywhere; never removed. */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
 
-a {
-  color: var(--color-ledger);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+  a {
+    color: var(--color-ledger);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -81,7 +81,7 @@ As decided in `docs/CLAUDE_BUILD_PROMPTS.md`:
 - Candidate link `/c/[challengeId]`: view a published challenge and submit. It cannot list or read submissions or reviews.
 - Employer link `/e/[challengeId]?key=[employerKey]`: view the challenge, list its submissions, read one, and save its review. The key is verified on every request and every server action.
 - Employer key: 32 random bytes (base64url), generated on the server at publish. Only its SHA-256 hash is stored. It is compared with `crypto.timingSafeEqual`. A fast hash is enough because the key is high-entropy, not a password.
-- The employer link is shown once, on `/published/[challengeId]`, with "Save this link — it is your access to submissions" and a copy button. If it is lost, it cannot be recovered; the employer creates a new challenge.
+- The employer link is shown only on `/published/[challengeId]`, for 10 minutes after publishing (a refresh in that window still works), with "Save this link — it is your access to submissions" and a copy button. If it is lost, it cannot be recovered; the employer creates a new challenge.
 - No public directory, search or listing of challenges or submissions.
 - This is demo-level access. Real employer accounts are future work.
 
@@ -125,7 +125,7 @@ reviews
 | `/` | Anyone | Plain-language landing page and "Create a challenge" |
 | `/create` | Employer | Choose a template or "Start from a blank challenge" |
 | `/create/[template]` | Employer | `bakery-caption`, `late-order-reply`, `weekly-schedule`, or `custom`. Form → preview → publish |
-| `/published/[challengeId]` | Employer | Shows both links. The plain key is passed once via a short-lived, http-only cookie set by the publish action, so it never appears in this page's URL. |
+| `/published/[challengeId]` | Employer | Shows both links. The plain key is passed via a 10-minute, http-only cookie scoped to this path, set by the publish action, so it never appears in this page's URL. |
 | `/c/[challengeId]` | Candidate | Write → review → confirmation (steps in one page) |
 | `/e/[challengeId]?key=…` | Employer | Submissions list for this challenge |
 | `/e/[challengeId]/s/[submissionId]?key=…` | Employer | One submission with the rubric form |
