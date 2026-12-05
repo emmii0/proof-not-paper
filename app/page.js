@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Button } from "@/components/ui";
+import { DEMO, IS_MOCK } from "@/lib/db";
 
 const STEPS = [
   {
@@ -25,6 +27,12 @@ export default function Home() {
           see what someone can actually do, through one short, practical task.
         </p>
         <Button href="/create">Create a challenge</Button>
+        {IS_MOCK ? (
+          <p className="text-sm text-muted">
+            Demo mode: try a sample challenge as a <Link href={`/c/${DEMO.challengeId}`}>candidate</Link> or as
+            the <Link href={`/e/${DEMO.challengeId}?key=${DEMO.employerKey}`}>employer</Link>.
+          </p>
+        ) : null}
       </section>
 
       <section aria-labelledby="how" className="max-w-[44rem]">

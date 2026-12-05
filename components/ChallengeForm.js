@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { publishChallenge } from "@/app/actions";
 import { LIMITS, validateChallenge } from "@/lib/validate";
 import ErrorSummary, { byField } from "./ErrorSummary";
@@ -13,13 +13,24 @@ export default function ChallengeForm({ initial }) {
   const [errors, setErrors] = useState([]);
   const [formError, setFormError] = useState("");
   const [pending, startTransition] = useTransition();
+  // The Add/Remove button disappears after use, so move focus to a criterion field instead of losing it.
+  const [focusId, setFocusId] = useState(null);
+  useEffect(() => {
+    if (focusId) document.getElementById(focusId)?.focus();
+  }, [focusId, form.criteria.length]);
   const err = byField(errors);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const setCriterion = (i) => (e) =>
     setForm((f) => ({ ...f, criteria: f.criteria.map((c, j) => (j === i ? e.target.value : c)) }));
-  const addCriterion = () => setForm((f) => ({ ...f, criteria: [...f.criteria, ""] }));
-  const removeCriterion = (i) => setForm((f) => ({ ...f, criteria: f.criteria.filter((_, j) => j !== i) }));
+  const addCriterion = () => {
+    setFocusId(`criterion-${form.criteria.length}`);
+    setForm((f) => ({ ...f, criteria: [...f.criteria, ""] }));
+  };
+  const removeCriterion = (i) => {
+    setFocusId(`criterion-${Math.min(i, form.criteria.length - 2)}`);
+    setForm((f) => ({ ...f, criteria: f.criteria.filter((_, j) => j !== i) }));
+  };
 
   function preview(e) {
     e.preventDefault();

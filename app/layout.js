@@ -1,6 +1,6 @@
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import Link from "next/link";
-import { DEMO, IS_MOCK } from "@/lib/db";
+import { IS_MOCK } from "@/lib/db";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible_Next({
@@ -39,9 +39,7 @@ export default function RootLayout({ children }) {
             <div className="mx-auto max-w-5xl px-5 py-3 text-sm">
               <p>
                 <strong>Demo mode:</strong> nothing is saved permanently yet. Data is kept in memory and can disappear
-                at any time. Try the sample challenge as a{" "}
-                <Link href={`/c/${DEMO.challengeId}`}>candidate</Link> or as the{" "}
-                <Link href={`/e/${DEMO.challengeId}?key=${DEMO.employerKey}`}>employer</Link>.
+                at any time.
               </p>
             </div>
           </div>
