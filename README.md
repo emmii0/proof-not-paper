@@ -30,7 +30,9 @@ Both variables are server-only. Never give them a `NEXT_PUBLIC_` prefix, and nev
 - The browser never talks to Supabase; all data access goes through Next.js server code using the secret key.
 - Publishing a challenge creates two links: a candidate link (`/c/<id>`, can only read the task and submit) and a private employer link (`/e/<id>?key=…`, can list and review that challenge's answers).
 - Only a SHA-256 hash of the employer key is stored. It is checked with a constant-time comparison on every employer request.
-- Anyone who has the employer link can see that challenge's answers. Real employer accounts and login are future work.
+- **The employer link is demo-level access, not a login.** Anyone who has the link can see and review that challenge's answers, and the key sits in the URL, so it can end up in browser history and hosting logs. Treat it like a password and don't share it. Links cannot be revoked or rotated yet. Real employer accounts and login are future work.
+- Pages send `Referrer-Policy: no-referrer` (so the key isn't passed to other sites) and are marked `noindex`.
+- There is no rate limiting yet.
 
 ## Checks
 
