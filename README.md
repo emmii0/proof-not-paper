@@ -17,13 +17,28 @@ Open http://localhost:3000. Without database settings the app runs on an in-memo
 ## Database setup (Supabase)
 
 1. Create a project at https://supabase.com/dashboard.
-2. In the dashboard, open **SQL Editor → New query**, paste the whole of `supabase/migrations/0001_init.sql`, and click **Run**. It creates the three tables, turns on Row Level Security with no public policies, and removes public access grants.
+2. In the dashboard, open **SQL Editor → New query**, paste the whole of `supabase/migrations/0001_init.sql`, and click **Run**. It creates the three tables, turns on Row Level Security with no public policies, and removes public access grants. Then run `supabase/migrations/0002_service_role_grants.sql` the same way; it gives the server's secret key access to exactly the operations the app uses.
 3. Copy `.env.example` to `.env.local` and fill in:
    - `SUPABASE_URL`: from **Project Settings → Data API** (Project URL).
    - `SUPABASE_SECRET_KEY`: from **Project Settings → API Keys → Secret keys** (starts with `sb_secret_`).
 4. Restart `npm run dev`. The "Demo mode" banner disappears when the database is in use.
 
 Both variables are server-only. Never give them a `NEXT_PUBLIC_` prefix, and never commit `.env.local`.
+
+## Deploy (Netlify)
+
+No `netlify.toml` is needed: Netlify detects Next.js and applies its OpenNext adapter automatically (build command `next build`, publish directory `.next`).
+
+1. Under **Site configuration → Environment variables**, add both variables below with scopes that include **Builds** and **Functions**:
+
+   | Variable | Value | Secret |
+   |---|---|---|
+   | `SUPABASE_URL` | Supabase Project URL | no (still server-only) |
+   | `SUPABASE_SECRET_KEY` | Supabase secret key (`sb_secret_…`) | **yes** |
+
+   Never add a `NEXT_PUBLIC_` prefix.
+2. Trigger a new deploy (**Deploys → Trigger deploy → Deploy site**). Variables only apply to builds started after they were saved.
+3. If **Visitor access / site protection** is on, turn it off. Otherwise candidates can't open their links without a Netlify login.
 
 ## Access model (demo level)
 
