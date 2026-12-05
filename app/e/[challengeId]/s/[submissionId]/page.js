@@ -20,7 +20,7 @@ export default async function ReviewPage({ params, searchParams }) {
   return (
     <div className="space-y-8">
       <p>
-        <Link href={`/e/${c.id}?key=${encodeURIComponent(key)}`}>Back to all submissions</Link>
+        <Link href={`/e/${c.id}?key=${encodeURIComponent(key)}`} className="inline-block py-3">Back to all submissions</Link>
       </p>
       <div className="max-w-[44rem]">
         <h1 className="text-2xl font-bold">Review: {name}</h1>

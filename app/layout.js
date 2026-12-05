@@ -35,14 +35,14 @@ export default function RootLayout({ children }) {
           </div>
         </header>
         {IS_MOCK ? (
-          <div className="border-b-2 border-amber bg-amber-tint">
+          <aside aria-label="Demo mode" className="border-b-2 border-amber bg-amber-tint">
             <div className="mx-auto max-w-5xl px-5 py-3 text-sm">
               <p>
                 <strong>Demo mode:</strong> nothing is saved permanently yet. Data is kept in memory and can disappear
                 at any time.
               </p>
             </div>
-          </div>
+          </aside>
         ) : null}
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-5 py-10 focus:outline-none">
           {children}

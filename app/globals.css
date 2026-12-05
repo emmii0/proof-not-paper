@@ -45,6 +45,7 @@
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.6;
+    overflow-wrap: break-word; /* long words in big headings must wrap at 320px with text spacing */
   }
 
   /* One focus style everywhere; never removed. */

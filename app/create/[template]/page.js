@@ -22,7 +22,7 @@ export default async function TemplatePage({ params }) {
   return (
     <>
       <p className="mb-4">
-        <Link href="/create">Back to all templates</Link>
+        <Link href="/create" className="inline-block py-3">Back to all templates</Link>
       </p>
       <PageTitle lead={t ? "This is a starting point. Change any part to fit your job." : "Describe a real task from the job."}>
         {t ? `${t.name} challenge` : "Custom challenge"}
