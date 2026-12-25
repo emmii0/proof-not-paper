@@ -52,10 +52,13 @@ No `netlify.toml` is needed: Netlify detects Next.js and applies its OpenNext ad
 ## Checks
 
 ```bash
-npm run build
 npm run lint
-npm run selfcheck   # employer-key and validation logic
+npm test             # rules and database migrations (no database needed)
+npx playwright install chromium   # once, before the first browser test
+npm run test:e2e     # full journey in a browser, on the in-memory demo store
 ```
+
+GitHub Actions runs the same checks on every push.
 
 ## Docs
 
