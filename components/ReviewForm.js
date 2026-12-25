@@ -6,7 +6,7 @@ import { LIMITS, RESULT_OPTIONS } from "@/lib/validate";
 import ErrorSummary, { byField } from "./ErrorSummary";
 import { Alert, Button, Field, INPUT_CLASS, formatDate, resultStyle } from "./ui";
 
-export default function ReviewForm({ challengeId, submissionId, employerKey, criteria, initial }) {
+export default function ReviewForm({ challengeId, submissionId, employerKey, criteria, initial, onSave = saveReview }) {
   const [results, setResults] = useState(() =>
     Object.fromEntries(
       criteria.map((c) => [c.id, { result: initial?.criterion_results?.[c.id]?.result ?? null, comment: initial?.criterion_results?.[c.id]?.comment ?? "" }])
@@ -32,11 +32,11 @@ export default function ReviewForm({ challengeId, submissionId, employerKey, cri
     setStatus("");
     startTransition(async () => {
       try {
-        const res = await saveReview({ challengeId, submissionId, key: employerKey, criterion_results: results, feedback });
+        const res = await onSave({ challengeId, submissionId, key: employerKey, criterion_results: results, feedback });
         if (res?.ok) {
           setErrors([]);
           setSavedAt(res.reviewed_at);
-          setStatus("Review saved.");
+          setStatus(res.message ?? "Review saved.");
         } else if (res?.errors) setErrors(res.errors);
         else setFormError(res?.formError || "The review wasn't saved. Try again.");
       } catch {

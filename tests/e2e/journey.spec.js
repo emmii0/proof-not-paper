@@ -1,12 +1,7 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { expectAccessible } from "./axe";
 
 const ANSWER = "Dear Mr. Farhan, I am sorry the shoes arrived late.";
-
-async function expectAccessible(page) {
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
-}
 
 test("an employer publishes, a candidate answers, and the review is kept", async ({ page, browser }) => {
   await page.goto("/");

@@ -1,6 +1,4 @@
-import Link from "next/link";
 import { Button } from "@/components/ui";
-import { DEMO, IS_MOCK } from "@/lib/db";
 
 const STEPS = [
   {
@@ -26,13 +24,12 @@ export default function Home() {
           Many people can do the job but are filtered out by CVs, degrees and timed tests. Proof, not paper lets you
           see what someone can actually do, through one short, practical task.
         </p>
-        <Button href="/create">Create a challenge</Button>
-        {IS_MOCK ? (
-          <p className="text-sm text-muted">
-            Demo mode: try a sample challenge as a <Link href={`/c/${DEMO.challengeId}`}>candidate</Link> or as
-            the <Link href={`/e/${DEMO.challengeId}?key=${DEMO.employerKey}`}>employer</Link>.
-          </p>
-        ) : null}
+        <div className="flex flex-wrap gap-4">
+          <Button href="/demo">Explore the demo</Button>
+          <Button href="/create" variant="secondary">
+            Create a challenge
+          </Button>
+        </div>
       </section>
 
       <section aria-labelledby="how" className="max-w-[44rem]">

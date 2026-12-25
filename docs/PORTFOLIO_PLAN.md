@@ -105,7 +105,7 @@ Checked on 25 December 2026: the Supabase address no longer resolves and live ch
 - [x] `journey.spec.js` runs in demo mode with the Supabase variables blank: publish, submit, review, reload, review still there. It also checks a wrong key is refused, and runs axe on each page expecting 0 violations.
 - [x] CI runs lint, `test`, build and `test:e2e` on every push and pull request. No secrets needed.
 - [x] Verify: break the key check and the outage handling on purpose, see the tests fail, then restore them (done locally).
-- [ ] Verify: the first GitHub Actions run passes.
+- [x] Verify: the first GitHub Actions run passes.
 
 ---
 
@@ -119,12 +119,12 @@ Today a visitor must create, answer and review a challenge to see anything. This
 
 **Produces:** `DEMO_CHALLENGE` and `DEMO_SUBMISSIONS` (fixed synthetic data); `ReviewForm` gains the prop `onSave(input) -> Promise<{ok, reviewed_at} | {errors} | {formError}>`, defaulting to the `saveReview` action.
 
-- [ ] Test: from the home page, "Explore the demo" opens a list of 3 answers. Rating one shows "Saved in this demo only". Reloading clears it.
-- [ ] Test: the demo works with `SUPABASE_URL=https://unreachable.invalid`.
-- [ ] Demo pages read only `lib/demoData.js`, never `lib/db.js`, so visitors can't fill or break the database.
-- [ ] Add a "You can still explore the demo" link to `app/error.js`.
-- [ ] Home page: "Explore the demo" is the main button and "Create a challenge" the second. Remove the demo-mode-only links.
-- [ ] Every demo page carries a visible "Sample data" note.
+- [x] Test: from the home page, "Explore the demo" opens a list of 3 answers. Rating one shows "Saved in this demo only". Reloading clears it.
+- [x] Test: the demo works with `SUPABASE_URL=https://unreachable.invalid`.
+- [x] Demo pages read only `lib/demoData.js`, never `lib/db.js`, so visitors can't fill or break the database.
+- [x] Add a "You can still explore the demo" link to `app/error.js`.
+- [x] Home page: "Explore the demo" is the main button and "Create a challenge" the second. Remove the demo-mode-only links.
+- [x] Every demo page carries a visible "Sample data" note.
 
 ---
 

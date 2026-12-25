@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Without database settings the app runs on an in-memory demo store and shows a "Demo mode" banner. Nothing is saved permanently in that mode.
+Open http://localhost:3000. The demo at `/demo` uses fixed sample data and never touches the database. Without database settings the app runs on an in-memory demo store and shows a "Demo mode" banner. Nothing is saved permanently in that mode.
 
 ## Database setup (Supabase)
 

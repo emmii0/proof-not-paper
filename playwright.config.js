@@ -13,7 +13,7 @@ export default defineConfig({
   use: { ...devices["Desktop Chrome"], trace: "retain-on-failure" },
   projects: [
     { name: "demo", testIgnore: "outage.spec.js", use: { baseURL: DEMO } },
-    { name: "outage", testMatch: "outage.spec.js", use: { baseURL: OUTAGE } },
+    { name: "outage", testMatch: ["outage.spec.js", "demo.spec.js"], use: { baseURL: OUTAGE } },
   ],
   // Both servers use the build from `npm run test:e2e`.
   webServer: [
